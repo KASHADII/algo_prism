@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ALGO_PRISM | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#000000",
+              "surface-variant": "#192540",
+              "primary-fixed": "#6e9fff",
+              "surface-container-high": "#141f38",
+              "surface-container": "#0f1930",
+              "inverse-surface": "#faf8ff",
+              "tertiary": "#ac8aff",
+              "surface-tint": "#85adff",
+              "secondary-dim": "#b2e558",
+              "on-secondary-fixed-variant": "#456500",
+              "on-secondary-fixed": "#2f4600",
+              "tertiary-dim": "#8455ef",
+              "surface-container-highest": "#192540",
+              "on-surface-variant": "#a3aac4",
+              "on-tertiary-fixed-variant": "#4600a8",
+              "secondary-container": "#476800",
+              "on-primary-fixed-variant": "#002a62",
+              "secondary-fixed": "#bff365",
+              "primary-dim": "#699cff",
+              "background": "#060e20",
+              "outline": "#6d758c",
+              "error-container": "#9f0519",
+              "surface-bright": "#1f2b49",
+              "on-primary": "#002c66",
+              "primary": "#85adff",
+              "outline-variant": "#40485d",
+              "tertiary-container": "#8f60fa",
+              "on-tertiary-fixed": "#1f0052",
+              "inverse-primary": "#005bc4",
+              "inverse-on-surface": "#4d556b",
+              "on-tertiary-container": "#000000",
+              "primary-container": "#6e9fff",
+              "secondary-fixed-dim": "#b2e558",
+              "tertiary-fixed": "#bda2ff",
+              "on-background": "#dee5ff",
+              "surface": "#060e20",
+              "primary-fixed-dim": "#5391ff",
+              "on-tertiary": "#280067",
+              "on-secondary-container": "#ecffc7",
+              "secondary": "#bff365",
+              "on-primary-container": "#002150",
+              "surface-container-low": "#091328",
+              "on-error-container": "#ffa8a3",
+              "on-secondary": "#3d5a00",
+              "surface-dim": "#060e20",
+              "on-error": "#490006",
+              "on-primary-fixed": "#000000",
+              "error-dim": "#d7383b",
+              "error": "#ff716c",
+              "tertiary-fixed-dim": "#b091ff",
+              "on-surface": "#dee5ff"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-edge {
+            box-shadow: inset 0 1px 0 0 rgba(64, 72, 93, 0.3);
+        }
+        .neo-brutalist-glow {
+            box-shadow: 0 0 20px rgba(133, 173, 255, 0.1);
+        }
+        .donut-segment {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary selection:text-on-secondary">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-[#091328]/80 backdrop-blur-xl border-b border-blue-500/10 shadow-[0_0_20px_rgba(133,173,255,0.1)] flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black tracking-tighter text-blue-400 uppercase font-['Space_Grotesk']">ALGO_PRISM</span>
+<nav class="hidden md:flex items-center gap-6 font-['Space_Grotesk'] tracking-tight">
+<a class="text-slate-400 hover:text-blue-300 transition-colors" href="#">Practice</a>
+<a class="text-slate-400 hover:text-blue-300 transition-colors" href="#">Roadmap</a>
+<a class="text-slate-400 hover:text-blue-300 transition-colors" href="#">Leaderboard</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">search</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">settings</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="User" data-alt="minimalist 3d avatar of a high-tech software architect with glowing neon accents and geometric background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFtzbvuTev2yJY8a1o0Kro8PZ7H9pQhlxR5QerVUwNMtjll56TWzdWNZj5mmvAQB3N7nBZPD4o_hVpHIvo_5EwK7L7RBfWk4hxJAz8GPZ4wS0Riuf6bmYag4HfbpBdt2WT3lbI0Ur0eXkQ96Zua_9_tszAi2GhcAnKrToZhTQ5izVu1BnYl7QWc5gwVX2AU6kW2p_vEgo-jUzqipulrSv-5GRhpanrqvGXIRnN9h7PdPcZZhLbJO0vT2prppl87TXTtbo04IRyZLs"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r border-blue-500/10 bg-[#060e20] flex flex-col pt-20 pb-6 z-40 hidden md:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-sm bg-surface-container-high border border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<div>
+<h3 class="text-sm font-headline font-bold text-on-surface">Architect_01</h3>
+<p class="text-[10px] font-label tracking-widest text-secondary">Rank: Gold Tier</p>
+</div>
+</div>
+<button class="w-full py-2 bg-gradient-to-br from-primary to-primary-dim text-on-primary font-label text-[10px] tracking-widest uppercase font-bold rounded-sm active:scale-95 transition-all">
+                New Session
+            </button>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-secondary bg-secondary/5 border-r-2 border-secondary font-label text-xs tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined text-sm">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:text-slate-200 transition-colors font-label text-xs tracking-widest uppercase group" href="#">
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">update</span>
+<span>Spaced Repetition</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:text-slate-200 transition-colors font-label text-xs tracking-widest uppercase group" href="#">
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">code</span>
+<span>Problem Set</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:text-slate-200 transition-colors font-label text-xs tracking-widest uppercase group" href="#">
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">insights</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:text-slate-200 transition-colors font-label text-xs tracking-widest uppercase group" href="#">
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">inventory_2</span>
+<span>Archive</span>
+</a>
+</nav>
+<div class="mt-auto px-6 space-y-2">
+<a class="flex items-center gap-3 text-slate-500 hover:text-slate-200 font-label text-xs tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 text-error hover:text-error-dim font-label text-xs tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-64 pt-24 px-6 pb-12 min-h-screen">
+<div class="max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<p class="font-label text-secondary tracking-[0.3em] uppercase mb-2">Architectural Overview</p>
+<h1 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tighter text-on-surface">SYSTEM_DASHBOARD</h1>
+</div>
+<div class="flex gap-4">
+<div class="px-4 py-2 bg-surface-container-high glass-edge rounded-sm flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Server Status: Optimal</span>
+</div>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Problems Solved (Large) -->
+<section class="md:col-span-8 bg-surface-container-high rounded-lg p-8 glass-edge relative overflow-hidden group">
+<!-- Background 3D Accent -->
+<div class="absolute -right-12 -top-12 w-48 h-48 opacity-10 group-hover:opacity-20 transition-opacity">
+<svg viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7,-76.4C58.1,-69.2,69.2,-58.1,77.4,-44.7C85.7,-31.3,91,-15.7,90.2,-0.5C89.3,14.7,82.4,29.3,73.4,42.1C64.4,54.8,53.3,65.7,40.1,72.9C26.9,80.1,13.5,83.6,-0.4,84.3C-14.3,85,-28.5,82.9,-41.4,75.6C-54.2,68.2,-65.7,55.6,-73.9,41.4C-82.2,27.2,-87.3,13.6,-86.6,0.4C-85.9,-12.8,-79.4,-25.6,-70.7,-37.2C-62,-48.8,-51.1,-59.2,-38.5,-66.9C-25.9,-74.6,-13,-79.6,0.9,-81.1C14.7,-82.6,29.5,-80.6,44.7,-76.4Z" fill="#85adff" transform="translate(100 100)"></path>
+</svg>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-12 relative z-10">
+<div class="relative w-48 h-48">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<circle class="text-surface-variant stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<circle class="text-secondary stroke-current donut-segment" cx="50" cy="50" fill="transparent" r="40" stroke-linecap="butt" stroke-width="8" style="stroke-dasharray: 251.2; stroke-dashoffset: 60;"></circle>
+<circle class="text-primary stroke-current donut-segment" cx="50" cy="50" fill="transparent" r="40" stroke-linecap="butt" stroke-width="8" style="stroke-dasharray: 251.2; stroke-dashoffset: 180;"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-headline font-bold">482</span>
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Total Solved</span>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-6 w-full">
+<div class="space-y-1">
+<p class="font-label text-[10px] text-on-surface-variant tracking-widest uppercase">Arrays &amp; Hashing</p>
+<div class="h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%]"></div>
+</div>
+<p class="text-xs font-mono text-secondary">85% Complete</p>
+</div>
+<div class="space-y-1">
+<p class="font-label text-[10px] text-on-surface-variant tracking-widest uppercase">Graphs &amp; Trees</p>
+<div class="h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[42%]"></div>
+</div>
+<p class="text-xs font-mono text-primary">42% Complete</p>
+</div>
+<div class="space-y-1">
+<p class="font-label text-[10px] text-on-surface-variant tracking-widest uppercase">Dynamic Prog.</p>
+<div class="h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[15%]"></div>
+</div>
+<p class="text-xs font-mono text-tertiary">15% Complete</p>
+</div>
+<div class="space-y-1">
+<p class="font-label text-[10px] text-on-surface-variant tracking-widest uppercase">Backtracking</p>
+<div class="h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant w-[60%]"></div>
+</div>
+<p class="text-xs font-mono text-outline-variant">60% Complete</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Current Streak (Small) -->
+<section class="md:col-span-4 bg-surface-container-high rounded-lg p-8 glass-edge flex flex-col justify-between border-l-4 border-secondary/40">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label text-[10px] text-secondary border border-secondary/20 px-2 py-1">ACTIVE</span>
+</div>
+<div>
+<h2 class="text-6xl font-headline font-black text-on-surface leading-none mb-2">12</h2>
+<p class="font-label tracking-widest text-on-surface-variant uppercase text-xs">Day Streak Matrix</p>
+</div>
+<div class="flex gap-1 mt-4">
+<div class="w-full h-8 bg-secondary/20 rounded-sm border border-secondary/10"></div>
+<div class="w-full h-8 bg-secondary/20 rounded-sm border border-secondary/10"></div>
+<div class="w-full h-8 bg-secondary/20 rounded-sm border border-secondary/10"></div>
+<div class="w-full h-8 bg-secondary rounded-sm shadow-[0_0_10px_rgba(191,243,101,0.3)]"></div>
+<div class="w-full h-8 bg-surface-variant/40 rounded-sm border border-outline-variant/10"></div>
+</div>
+</section>
+<!-- Confidence Level (Small) -->
+<section class="md:col-span-4 bg-surface-container-high rounded-lg p-8 glass-edge flex flex-col justify-between border-l-4 border-primary/40">
+<div>
+<p class="font-label text-[10px] text-primary tracking-widest uppercase mb-4">Neural Confidence</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-headline font-bold">88</span>
+<span class="text-xl text-primary font-headline">%</span>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<div class="flex justify-between items-center text-[10px] font-label uppercase tracking-tighter">
+<span class="text-on-surface-variant">Interview Ready</span>
+<span class="text-secondary">Optimal</span>
+</div>
+<div class="relative h-2 bg-surface-container-lowest rounded-full">
+<div class="absolute inset-y-0 left-0 bg-primary w-[88%] rounded-full shadow-[0_0_15px_rgba(133,173,255,0.4)]"></div>
+</div>
+</div>
+</section>
+<!-- Recent Activity Feed (Medium) -->
+<section class="md:col-span-8 bg-surface-container-high rounded-lg p-8 glass-edge">
+<div class="flex justify-between items-center mb-8">
+<h2 class="font-headline font-bold text-xl tracking-tight uppercase">Recent_Activity</h2>
+<button class="font-label text-[10px] text-primary uppercase tracking-widest hover:underline">View Log</button>
+</div>
+<div class="space-y-4">
+<!-- Activity Row -->
+<div class="group flex items-center justify-between p-4 bg-surface-container rounded-sm border-l-2 border-transparent hover:border-secondary transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-sm bg-surface-container-lowest flex items-center justify-center font-mono text-secondary text-xs border border-secondary/20">
+                                    01
+                                </div>
+<div>
+<h4 class="font-bold text-sm">Longest Palindromic Substring</h4>
+<p class="text-[10px] font-label text-on-surface-variant uppercase">34 mins ago • Dynamic Programming</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-primary/10 text-primary font-label text-[10px] uppercase tracking-widest border border-primary/20">Medium</span>
+</div>
+<!-- Activity Row -->
+<div class="group flex items-center justify-between p-4 bg-surface-container rounded-sm border-l-2 border-transparent hover:border-secondary transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-sm bg-surface-container-lowest flex items-center justify-center font-mono text-secondary text-xs border border-secondary/20">
+                                    02
+                                </div>
+<div>
+<h4 class="font-bold text-sm">Merge K Sorted Lists</h4>
+<p class="text-[10px] font-label text-on-surface-variant uppercase">2 hours ago • Linked Lists</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-error/10 text-error font-label text-[10px] uppercase tracking-widest border border-error/20">Hard</span>
+</div>
+<!-- Activity Row -->
+<div class="group flex items-center justify-between p-4 bg-surface-container rounded-sm border-l-2 border-transparent hover:border-secondary transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-sm bg-surface-container-lowest flex items-center justify-center font-mono text-secondary text-xs border border-secondary/20">
+                                    03
+                                </div>
+<div>
+<h4 class="font-bold text-sm">Valid Anagram</h4>
+<p class="text-[10px] font-label text-on-surface-variant uppercase">Yesterday • Hash Map</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-secondary/10 text-secondary font-label text-[10px] uppercase tracking-widest border border-secondary/20">Easy</span>
+</div>
+</div>
+</section>
+<!-- Recommendation Card (Asymmetric Design) -->
+<section class="md:col-span-12 lg:col-span-4 bg-gradient-to-br from-tertiary/20 to-surface-container-high rounded-lg p-8 glass-edge relative overflow-hidden flex flex-col justify-between">
+<div class="relative z-10">
+<div class="w-12 h-12 rounded-full bg-tertiary/20 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary">psychology</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-on-surface mb-2 leading-tight">Recommended:<br/>Bipartite Graphs</h3>
+<p class="text-sm text-on-surface-variant mb-6">Your success rate in graph theory is high, but you haven't touched Bipartite problems in 3 weeks. Retain mastery now.</p>
+<button class="group flex items-center gap-2 font-label text-xs tracking-[0.2em] uppercase text-tertiary">
+                            Initialize Session
+                            <span class="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+</div>
+<!-- 3D Geometric Primitive Decoration -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 transform rotate-12 opacity-30">
+<svg class="w-full h-full fill-tertiary" viewbox="0 0 100 100">
+<polygon points="50,10 90,40 90,80 50,100 10,80 10,40"></polygon>
+</svg>
+</div>
+</section>
+</div>
+<!-- Global Footer / Secondary Stats -->
+<footer class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-outline-variant/10">
+<div>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Rank Progress</p>
+<p class="text-xl font-headline font-bold">Top 4.2%</p>
+</div>
+<div>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Weekly Solved</p>
+<p class="text-xl font-headline font-bold">28 Problems</p>
+</div>
+<div>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Time Investment</p>
+<p class="text-xl font-headline font-bold">14.5 Hours</p>
+</div>
+<div>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Next Milestone</p>
+<p class="text-xl font-headline font-bold text-secondary">Diamond</p>
+</div>
+</footer>
+</div>
+</main>
+<!-- Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 w-full bg-[#091328]/95 backdrop-blur-xl border-t border-blue-500/10 px-6 py-4 flex items-center justify-around z-50">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="material-symbols-outlined text-on-surface-variant">update</span>
+<span class="material-symbols-outlined text-on-surface-variant">code</span>
+<span class="material-symbols-outlined text-on-surface-variant">insights</span>
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</nav>
+</body></html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-glow {
+            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.05), 0 0 40px rgba(133, 173, 255, 0.08);
+        }
+        .circuit-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(133, 173, 255, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#000000",
+                        "surface-variant": "#192540",
+                        "primary-fixed": "#6e9fff",
+                        "surface-container-high": "#141f38",
+                        "surface-container": "#0f1930",
+                        "inverse-surface": "#faf8ff",
+                        "tertiary": "#ac8aff",
+                        "surface-tint": "#85adff",
+                        "secondary-dim": "#b2e558",
+                        "on-secondary-fixed-variant": "#456500",
+                        "on-secondary-fixed": "#2f4600",
+                        "tertiary-dim": "#8455ef",
+                        "surface-container-highest": "#192540",
+                        "on-surface-variant": "#a3aac4",
+                        "on-tertiary-fixed-variant": "#4600a8",
+                        "secondary-container": "#476800",
+                        "on-primary-fixed-variant": "#002a62",
+                        "secondary-fixed": "#bff365",
+                        "primary-dim": "#699cff",
+                        "background": "#060e20",
+                        "outline": "#6d758c",
+                        "error-container": "#9f0519",
+                        "surface-bright": "#1f2b49",
+                        "on-primary": "#002c66",
+                        "primary": "#85adff",
+                        "outline-variant": "#40485d",
+                        "tertiary-container": "#8f60fa",
+                        "on-tertiary-fixed": "#1f0052",
+                        "inverse-primary": "#005bc4",
+                        "inverse-on-surface": "#4d556b",
+                        "on-tertiary-container": "#000000",
+                        "primary-container": "#6e9fff",
+                        "secondary-fixed-dim": "#b2e558",
+                        "tertiary-fixed": "#bda2ff",
+                        "on-background": "#dee5ff",
+                        "surface": "#060e20",
+                        "primary-fixed-dim": "#5391ff",
+                        "on-tertiary": "#280067",
+                        "on-secondary-container": "#ecffc7",
+                        "secondary": "#bff365",
+                        "on-primary-container": "#002150",
+                        "surface-container-low": "#091328",
+                        "on-error-container": "#ffa8a3",
+                        "on-secondary": "#3d5a00",
+                        "surface-dim": "#060e20",
+                        "on-error": "#490006",
+                        "on-primary-fixed": "#000000",
+                        "error-dim": "#d7383b",
+                        "error": "#ff716c",
+                        "tertiary-fixed-dim": "#b091ff",
+                        "on-surface": "#dee5ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30 min-h-screen flex items-center justify-center p-6 overflow-hidden">
+<!-- Background Atmospheric Elements -->
+<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[40rem] h-[40rem] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-5%] left-[-5%] w-[30rem] h-[30rem] bg-tertiary/10 rounded-full blur-[100px]"></div>
+<div class="absolute inset-0 circuit-bg opacity-30"></div>
+</div>
+<!-- Main Authentication Container -->
+<main class="relative z-10 w-full max-w-5xl flex flex-col md:flex-row items-stretch min-h-[700px] bg-surface-container-low/40 backdrop-blur-3xl rounded-xl border border-outline-variant/20 glass-glow overflow-hidden">
+<!-- Left Side: Visual/Graphic -->
+<div class="hidden md:flex w-1/2 relative bg-surface-container-lowest overflow-hidden items-center justify-center p-12">
+<!-- 3D Geometric Primitive Representation -->
+<div class="relative z-20 group">
+<img alt="3D Metallic Sphere" class="w-80 h-80 object-contain drop-shadow-[0_0_50px_rgba(133,173,255,0.3)]" data-alt="A highly detailed 3D metallic sphere floating in dark space, covered in glowing blue circuitry patterns with sharp neon highlights and volumetric lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrBofrs_d225AJm3Yi2lXBcFWwHunw4o1tbmFN_eGjDu1OO0rHBiqSNBidUT53IqOEWcETkfGAfD0Sb0KL4__HPnZfWVKujMgKl_cBQf4SKe3zPHwRZhPMGjPru5f58bnq_RPKTSI2XuxBjXcjeqgLhToUlgR5PXpZPYV6FMD6yJ9L-wK2QzLOiqX1w8Ph10tb_9DvReVsJ0jY7I7ZbrDJv7UGbx4D4fxCuxeSv6XKezl7eibbNwjN_-E-M4QpQ-iftOhjH3mOFYU"/>
+<!-- Floating Decorative Cubes -->
+<div class="absolute -top-8 -left-8 w-16 h-16 bg-surface-container-high backdrop-blur-md border border-primary/20 flex items-center justify-center transform -rotate-12">
+<span class="material-symbols-outlined text-primary text-3xl">token</span>
+</div>
+<div class="absolute -bottom-10 -right-4 w-20 h-20 bg-surface-container-high backdrop-blur-md border border-tertiary/20 flex items-center justify-center transform rotate-12">
+<span class="material-symbols-outlined text-tertiary text-4xl">view_in_ar</span>
+</div>
+</div>
+<!-- Side Branding Text -->
+<div class="absolute bottom-12 left-12 text-left">
+<h2 class="font-headline text-4xl font-bold tracking-tighter text-on-surface uppercase mb-2">ALGO_PRISM</h2>
+<p class="font-label text-xs tracking-widest text-on-surface-variant">ARCHITECTING ALGORITHMIC EXCELLENCE</p>
+</div>
+<!-- Atmospheric Glow for Graphic -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/5 via-transparent to-tertiary/5"></div>
+</div>
+<!-- Right Side: Auth Form -->
+<div class="w-full md:w-1/2 flex flex-col justify-center p-8 md:p-16 relative">
+<!-- Form Header -->
+<div class="mb-10">
+<h1 class="font-headline text-3xl font-bold text-on-surface mb-2 tracking-tight">Initiate Uplink</h1>
+<p class="text-on-surface-variant font-body text-sm">Enter your neural credentials to access the grid.</p>
+</div>
+<!-- Social Login Cluster -->
+<div class="grid grid-cols-2 gap-4 mb-10">
+<button class="flex items-center justify-center gap-3 px-4 py-3 bg-surface-container-high border border-outline-variant/20 rounded-lg hover:bg-surface-bright transition-all duration-300 group">
+<img alt="Google" class="w-5 h-5 grayscale group-hover:grayscale-0 transition-all" data-alt="minimalist google logo icon on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRagZFGQV7dm1HkPB70OVyH2cRj9DNQUdYOLU5tuP692T4mgf1WqiYiwSfdon7Q7V26w_2WrHA_eNmpYH0B37Wi42r5aNI2kxsGnMjrZAlo1S8bvIjbHw4LvDd0ZeNrsehQ-L2-plaJuzPoJJFdYcxo9uaHAgJbiXJHb111HQkxLrvkKOGc57I1UzvbAZtsdDma2tBnXaSSqmFaZqt450mJt-14o6BOFAqZdtM0YdrMLB7e1MATiefDHpQk4vPku5yMxpecfhkqDc"/>
+<span class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant group-hover:text-on-surface">GOOGLE</span>
+</button>
+<button class="flex items-center justify-center gap-3 px-4 py-3 bg-surface-container-high border border-outline-variant/20 rounded-lg hover:bg-surface-bright transition-all duration-300 group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface">terminal</span>
+<span class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant group-hover:text-on-surface">GITHUB</span>
+</button>
+</div>
+<!-- Divider -->
+<div class="flex items-center gap-4 mb-10">
+<div class="h-[1px] flex-1 bg-outline-variant/20"></div>
+<span class="font-label text-[10px] tracking-widest text-outline uppercase">OR VIA SECURE EMAIL</span>
+<div class="h-[1px] flex-1 bg-outline-variant/20"></div>
+</div>
+<!-- Input Fields -->
+<form class="space-y-6">
+<div>
+<label class="block font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-2 ml-1">Identity Vector (Email)</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary transition-colors text-xl">alternate_email</span>
+</div>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border-b-2 border-transparent focus:border-primary focus:ring-0 transition-all text-on-surface font-body placeholder:text-outline/40" placeholder="architect@algoprism.io" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2 px-1">
+<label class="block font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Access Cipher (Password)</label>
+<a class="font-label text-[10px] tracking-widest text-primary uppercase hover:text-primary-fixed transition-colors" href="#">Recover?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary transition-colors text-xl">lock_open</span>
+</div>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border-b-2 border-transparent focus:border-primary focus:ring-0 transition-all text-on-surface font-body placeholder:text-outline/40" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="flex items-center gap-3 py-2">
+<input class="w-4 h-4 bg-surface-container-lowest border-outline-variant rounded-sm text-primary focus:ring-primary focus:ring-offset-background" id="remember" type="checkbox"/>
+<label class="font-body text-xs text-on-surface-variant" for="remember">Stay persistent in this session</label>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-gradient-to-r from-primary to-primary-dim text-on-primary-container font-headline font-bold uppercase tracking-widest py-5 rounded-lg shadow-[0_0_20px_rgba(133,173,255,0.2)] hover:shadow-[0_0_30px_rgba(133,173,255,0.4)] active:scale-[0.98] transition-all duration-300" type="submit">
+                    AUTHORIZE ACCESS
+                </button>
+</form>
+<!-- Footer Link -->
+<p class="mt-12 text-center font-body text-xs text-on-surface-variant">
+                New user? 
+                <a class="text-secondary font-bold uppercase tracking-wider hover:underline ml-1" href="#">Register Node</a>
+</p>
+<!-- Corner Geometric Accents -->
+<div class="absolute top-4 right-4 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-6xl">grid_guides</span>
+</div>
+</div>
+</main>
+<!-- Version/Metadata Anchor -->
+<div class="fixed bottom-6 right-6 hidden lg:block">
+<div class="flex items-center gap-3 bg-surface-container-high/50 backdrop-blur-md px-4 py-2 border border-outline-variant/20 rounded-full">
+<span class="flex h-2 w-2 rounded-full bg-secondary"></span>
+<span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase">AUTH_SYSTEM_V4.2.0</span>
+</div>
+</div>
+</body></html>

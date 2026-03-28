@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ALGO_PRISM | Spaced Repetition Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#000000",
+              "surface-variant": "#192540",
+              "primary-fixed": "#6e9fff",
+              "surface-container-high": "#141f38",
+              "surface-container": "#0f1930",
+              "inverse-surface": "#faf8ff",
+              "tertiary": "#ac8aff",
+              "surface-tint": "#85adff",
+              "secondary-dim": "#b2e558",
+              "on-secondary-fixed-variant": "#456500",
+              "on-secondary-fixed": "#2f4600",
+              "tertiary-dim": "#8455ef",
+              "surface-container-highest": "#192540",
+              "on-surface-variant": "#a3aac4",
+              "on-tertiary-fixed-variant": "#4600a8",
+              "secondary-container": "#476800",
+              "on-primary-fixed-variant": "#002a62",
+              "secondary-fixed": "#bff365",
+              "primary-dim": "#699cff",
+              "background": "#060e20",
+              "outline": "#6d758c",
+              "error-container": "#9f0519",
+              "surface-bright": "#1f2b49",
+              "on-primary": "#002c66",
+              "primary": "#85adff",
+              "outline-variant": "#40485d",
+              "tertiary-container": "#8f60fa",
+              "on-tertiary-fixed": "#1f0052",
+              "inverse-primary": "#005bc4",
+              "inverse-on-surface": "#4d556b",
+              "on-tertiary-container": "#000000",
+              "primary-container": "#6e9fff",
+              "secondary-fixed-dim": "#b2e558",
+              "tertiary-fixed": "#bda2ff",
+              "on-background": "#dee5ff",
+              "surface": "#060e20",
+              "primary-fixed-dim": "#5391ff",
+              "on-tertiary": "#280067",
+              "on-secondary-container": "#ecffc7",
+              "secondary": "#bff365",
+              "on-primary-container": "#002150",
+              "surface-container-low": "#091328",
+              "on-error-container": "#ffa8a3",
+              "on-secondary": "#3d5a00",
+              "surface-dim": "#060e20",
+              "on-error": "#490006",
+              "on-primary-fixed": "#000000",
+              "error-dim": "#d7383b",
+              "error": "#ff716c",
+              "tertiary-fixed-dim": "#b091ff",
+              "on-surface": "#dee5ff"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(20, 31, 56, 0.6);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(133, 173, 255, 0.1);
+      }
+      .decay-gradient {
+        background: linear-gradient(90deg, #bff365 0%, #ff716c 100%);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 border-r border-blue-500/10 bg-[#060e20] flex flex-col h-full pt-20 pb-6 z-40">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 p-3 bg-[#091328] rounded-lg">
+<div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center text-on-primary-container font-bold">A1</div>
+<div>
+<p class="font-headline text-xs tracking-widest uppercase text-blue-400">Architect_01</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">Rank: Gold Tier</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-transform group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label uppercase text-xs tracking-widest">Dashboard</span>
+</a>
+<!-- Active State: Spaced Repetition -->
+<a class="flex items-center gap-3 px-4 py-3 text-secondary bg-secondary/5 border-r-2 border-secondary transition-transform group" href="#">
+<span class="material-symbols-outlined" data-icon="update">update</span>
+<span class="font-label uppercase text-xs tracking-widest">Spaced Repetition</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-transform group" href="#">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+<span class="font-label uppercase text-xs tracking-widest">Problem Set</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-transform group" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label uppercase text-xs tracking-widest">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-transform group" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label uppercase text-xs tracking-widest">Archive</span>
+</a>
+</div>
+<div class="mt-auto px-4 space-y-1">
+<button class="w-full mb-4 py-3 bg-gradient-to-r from-primary to-primary-dim text-on-primary font-headline font-bold uppercase text-xs tracking-widest rounded-sm active:scale-95 transition-all">
+                New Session
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help_outline">help_outline</span>
+<span class="font-label uppercase text-[10px] tracking-widest">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+<span class="font-label uppercase text-[10px] tracking-widest">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen p-12 relative overflow-hidden">
+<!-- Atmospheric Background Elements -->
+<div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-tertiary/10 rounded-full blur-[120px] -z-10"></div>
+<div class="absolute bottom-[-10%] left-[5%] w-80 h-80 bg-primary/5 rounded-full blur-[100px] -z-10"></div>
+<!-- Header Section -->
+<header class="mb-16 flex justify-between items-end">
+<div class="space-y-2">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-8 h-[2px] bg-secondary"></span>
+<span class="font-label text-secondary tracking-[0.3em] uppercase text-xs">Neural Optimization</span>
+</div>
+<h1 class="font-headline text-5xl font-bold tracking-tighter text-on-surface">Upcoming Reviews</h1>
+<p class="text-on-surface-variant max-w-lg font-body">Synchronizing your long-term memory buffer. Prioritize reviews with high decay scores to maintain structural integrity of your knowledge graph.</p>
+</div>
+<div class="glass-card p-6 rounded-sm border-l-4 border-secondary text-right">
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Queue Status</p>
+<p class="font-headline text-3xl font-bold text-secondary">14 Pending</p>
+</div>
+</header>
+<!-- Tracker Layout: Bento Style -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Main List Area -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Entry 1: Critical Decay -->
+<div class="glass-card p-8 group hover:bg-surface-container-high transition-all duration-300">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 bg-surface-container-lowest text-tertiary font-label text-[10px] border border-tertiary/20">GRAPHS</span>
+<span class="font-label text-[10px] text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="warning">warning</span>
+                                    HIGH DECAY
+                                </span>
+</div>
+<h3 class="font-headline text-2xl font-semibold text-on-surface tracking-tight group-hover:text-primary transition-colors">785. Bus Routes</h3>
+<p class="font-body text-sm text-on-surface-variant">Last encounter: <span class="text-on-surface">14 days ago</span></p>
+</div>
+<div class="flex flex-col items-end gap-4">
+<!-- Memory Decay Indicator -->
+<div class="w-48 h-2 bg-surface-container-lowest rounded-full overflow-hidden flex">
+<div class="h-full bg-error" style="width: 85%"></div>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-highest border border-outline-variant hover:border-secondary hover:text-secondary font-label text-[10px] tracking-widest uppercase transition-all">Hard</button>
+<button class="px-4 py-2 bg-surface-container-highest border border-outline-variant hover:border-primary hover:text-primary font-label text-[10px] tracking-widest uppercase transition-all">Good</button>
+<button class="px-4 py-2 bg-secondary text-on-secondary font-label text-[10px] tracking-widest uppercase transition-all">Easy</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Entry 2: Moderate Decay -->
+<div class="glass-card p-8 group hover:bg-surface-container-high transition-all duration-300">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 bg-surface-container-lowest text-primary font-label text-[10px] border border-primary/20">DYNAMIC PROGRAMMING</span>
+<span class="font-label text-[10px] text-primary-fixed flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="schedule">schedule</span>
+                                    DUE IN 2H
+                                </span>
+</div>
+<h3 class="font-headline text-2xl font-semibold text-on-surface tracking-tight group-hover:text-primary transition-colors">416. Partition Equal Subset Sum</h3>
+<p class="font-body text-sm text-on-surface-variant">Last encounter: <span class="text-on-surface">3 days ago</span></p>
+</div>
+<div class="flex flex-col items-end gap-4">
+<div class="w-48 h-2 bg-surface-container-lowest rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 45%"></div>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-highest border border-outline-variant hover:border-secondary hover:text-secondary font-label text-[10px] tracking-widest uppercase transition-all">Hard</button>
+<button class="px-4 py-2 bg-surface-container-highest border border-outline-variant hover:border-primary hover:text-primary font-label text-[10px] tracking-widest uppercase transition-all">Good</button>
+<button class="px-4 py-2 bg-surface-container-highest border border-outline-variant hover:border-secondary hover:text-secondary font-label text-[10px] tracking-widest uppercase transition-all">Easy</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="glass-card p-8 group hover:bg-surface-container-high transition-all duration-300">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 bg-surface-container-lowest text-secondary font-label text-[10px] border border-secondary/20">ARRAYS</span>
+<span class="font-label text-[10px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="event_available">event_available</span>
+                                    DUE TOMORROW
+                                </span>
+</div>
+<h3 class="font-headline text-2xl font-semibold text-on-surface tracking-tight group-hover:text-primary transition-colors">15. 3Sum</h3>
+<p class="font-body text-sm text-on-surface-variant">Last encounter: <span class="text-on-surface">22 days ago</span></p>
+</div>
+<div class="flex flex-col items-end gap-4">
+<div class="w-48 h-2 bg-surface-container-lowest rounded-full overflow-hidden flex">
+<div class="h-full bg-secondary" style="width: 15%"></div>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-highest border border-outline-variant hover:border-secondary hover:text-secondary font-label text-[10px] tracking-widest uppercase transition-all">Hard</button>
+<button class="px-4 py-2 bg-surface-container-highest border border-outline-variant hover:border-primary hover:text-primary font-label text-[10px] tracking-widest uppercase transition-all">Good</button>
+<button class="px-4 py-2 bg-surface-container-highest border border-outline-variant hover:border-secondary hover:text-secondary font-label text-[10px] tracking-widest uppercase transition-all">Easy</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Stats & Insights -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Retention Metric Card -->
+<div class="bg-surface-container-high p-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-20">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="psychology">psychology</span>
+</div>
+<p class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-2">Overall Retention</p>
+<h4 class="font-headline text-4xl font-black text-on-surface mb-4">94.2%</h4>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-secondary text-xs font-bold">+1.2%</span>
+<span class="text-on-surface-variant text-[10px] uppercase">Since last week</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-[10px] font-label text-on-surface-variant uppercase">
+<span>Stability</span>
+<span>High</span>
+</div>
+<div class="w-full h-1 bg-surface-container-lowest rounded-full">
+<div class="h-full bg-primary" style="width: 80%"></div>
+</div>
+</div>
+</div>
+<!-- 3D Geometric Anchor Section -->
+<div class="glass-card p-8 flex flex-col items-center justify-center text-center space-y-4">
+<div class="w-32 h-32 relative mb-4">
+<!-- Pseudo 3D Cube using CSS shapes -->
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary to-tertiary-dim transform rotate-45 scale-75 shadow-[0_0_40px_rgba(172,138,255,0.3)]"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="memory">memory</span>
+</div>
+</div>
+<h5 class="font-headline text-lg font-bold tracking-tight">Algorithmic Prism Active</h5>
+<p class="text-xs text-on-surface-variant leading-relaxed">Your neural path for <span class="text-tertiary">Segment Trees</span> is fading. Schedule a deep-dive session soon.</p>
+</div>
+<!-- Legend / Key -->
+<div class="space-y-4 px-2">
+<p class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Decay Key</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 bg-error rounded-sm"></span>
+<span class="text-xs text-on-surface-variant">Critical (Review Immediately)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 bg-primary rounded-sm"></span>
+<span class="text-xs text-on-surface-variant">Warning (Review within 24h)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 bg-secondary rounded-sm"></span>
+<span class="text-xs text-on-surface-variant">Stable (Long-term memory)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Decorative Bottom Gradient -->
+<div class="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-tertiary to-secondary opacity-50 z-50"></div>
+</body></html>
